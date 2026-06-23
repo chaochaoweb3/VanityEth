@@ -63,11 +63,13 @@ if (cluster.isMaster) {
   let addps = 0;
   setInterval(function () {
     spinner.text =
-      "Approximate ETA for an account " +
-      TimeFormat.fromS(
-        Math.pow(16, 20) / Math.pow(16, 20 - args.input.length) / addps,
-        "hh:mm:ss"
-      );
+      addps > 0
+        ? "Approximate ETA for an account " +
+          TimeFormat.fromS(
+            Math.pow(16, 20) / Math.pow(16, 20 - args.input.length) / addps,
+            "hh:mm:ss"
+          )
+        : "Approximate ETA for an account: calculating...";
     addps = 0;
   }, 1000);
   for (let i = 0; i < numCPUs; i++) {
